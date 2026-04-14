@@ -1,0 +1,102 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Quiz App</title> 
+ 
+<style> body {   font-family: Arial;   background: #121212; 
+  display: flex;   justify-content: center;   align-items: center;   height: 100vh; 
+  color: white; 
+} 
+ 
+/* Quiz Box */ .quiz-box {   background: #1e1e1e;   padding: 25px;   border-radius: 12px;   width: 380px;   text-align: center; 
+  box-shadow: 0 0 20px rgba(0,255,255,0.3); 
+} 
+ /* Question */ h3 { 
+  color: #00e5ff; 
+} 
+ /* Buttons */ button {   margin: 6px 0;   padding: 10px;   width: 100%;   border: none;   border-radius: 6px;   cursor: pointer;   font-weight: bold;   transition: 0.3s; 
+} 
+ /* Options */ .option-btn {   background: #2c2c2c; 
+  color: white; } 
+ .option-btn:hover {   background: #00e5ff; 
+  color: black; 
+} 
+/* Selected */ .selected { 
+  background: #ff9800 !important; 
+  color: black; 
+} 
+ 
+/* Next Button */ .next-btn { 
+  background: linear-gradient(to right, #ff416c, #ff4b2b);   color: white; 
+} 
+ 
+.next-btn:hover { 
+  opacity: 0.9; 
+} 
+ 
+/* Result */ .result {   color: #00ff9f; 
+} </style> 
+ </head> 
+ <body> 
+ 
+<div class="quiz-box"> 
+  <h3 id="question"></h3> 
+  <div id="options"></div> 
+  <button class="next-btn" onclick="nextQuestion()">Next</button> 
+</div> 
+ 
+<script> const quiz = [ 
+  { 
+    question: "What is HTML?", 
+    options: ["Programming Language", "Markup Language", "Database", "OS"],     answer: "Markup Language" 
+  }, 
+  { 
+    question: "Which is used for styling?",     options: ["HTML", "CSS", "Python", "C++"],     answer: "CSS" 
+  }, 
+  { 
+    question: "Which is used for logic?", 
+    options: ["JavaScript", "HTML", "CSS", "Bootstrap"],     answer: "JavaScript" 
+  } 
+]; 
+ 
+let index = 0; let score = 0; 
+let selected = ""; 
+ 
+function loadQuestion() { 
+  document.getElementById("question").innerText = quiz[index].question; 
+  let optionsHTML = "";   quiz[index].options.forEach(option => {     optionsHTML += `<button class="option-btn" 
+onclick="selectAnswer(this,'${option}')">${option}</button>`; 
+  }); 
+ 
+  document.getElementById("options").innerHTML = optionsHTML; 
+} 
+ 
+function selectAnswer(btn, ans) { 
+  selected = ans; 
+ 
+  // remove previous selection 
+  document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected")); 
+ 
+  btn.classList.add("selected"); 
+} 
+ 
+function nextQuestion() {   if (selected === quiz[index].answer) { 
+    score++; 
+  } 
+ 
+  selected = ""; 
+  index++; 
+ 
+  if (index < quiz.length) {     loadQuestion(); 
+  } else { 
+    document.querySelector(".quiz-box").innerHTML = 
+      `<h2 class="result">🎉 Quiz Completed</h2> 
+       <p>Your Score: ${score} / ${quiz.length}</p>`; 
+  } 
+} 
+ 
+loadQuestion(); 
+</script> 
+ </body> 
+</html> 

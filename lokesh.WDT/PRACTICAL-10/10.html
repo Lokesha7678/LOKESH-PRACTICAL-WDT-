@@ -1,0 +1,127 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Bundle Product UI</title> 
+ 
+<style> body { 
+  font-family: Arial, sans-serif;   background: #f6f6f6; 
+  padding: 30px; 
+} 
+ 
+.bundle-container {   background: #fff;   border-radius: 10px;   padding: 20px;   max-width: 900px;   margin: auto; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+} 
+ 
+.products {   display: flex;   align-items: center;   gap: 15px;   flex-wrap: wrap; 
+} 
+ 
+.product {   width: 170px;   text-align: center; 
+  position: relative; 
+} 
+ 
+.product img {   width: 100%;   height: 130px;   object-fit: contain; 
+} 
+ 
+.product input {   position: absolute;   top: 5px;   left: 5px; 
+  transform: scale(1.2); 
+} 
+ 
+.name {   font-size: 14px;   margin: 8px 0; 
+} 
+ 
+.price {   color: #b12704;   font-weight: bold; 
+} 
+ 
+.plus {   font-size: 26px;   font-weight: bold; 
+} 
+ 
+.summary {   margin-top: 20px; 
+  text-align: right; 
+} 
+ 
+.total {   font-size: 18px; 
+  margin-bottom: 10px; 
+} 
+ 
+button {   background: #ffd814;   border: none;   padding: 10px 18px;   border-radius: 20px;   cursor: pointer; 
+  font-weight: bold; 
+} 
+ 
+button:hover { 
+  background: #f7ca00; 
+} 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<div class="bundle-container"> 
+  <h3>Frequently Bought Together</h3> 
+ 
+  <div class="products"> 
+ 
+    <!-- Product 1 --> 
+    <div class="product"> 
+      <input type="checkbox" checked onchange="updateTotal()"> 
+      <img src="https://m.media-
+amazon.com/images/I/61Qe0euJJZL._AC_SL1500_.jpg">       <div class="name">Phone Tripod Stand</div> 
+      <div class="price" data-price="24.99">$24.99</div> 
+    </div> 
+ 
+    <div class="plus">+</div> 
+ 
+    <!-- Product 2 --> 
+    <div class="product"> 
+      <input type="checkbox" checked onchange="updateTotal()"> 
+      <img src="https://m.media-amazon.com/images/I/61Z5x3r1LL._AC_SL1500_.jpg"> 
+      <div class="name">Selfie Stick Tripod</div> 
+      <div class="price" data-price="22.88">$22.88</div> 
+    </div> 
+ 
+    <div class="plus">+</div> 
+ 
+    <!-- Product 3 --> 
+    <div class="product"> 
+      <input type="checkbox" checked onchange="updateTotal()"> 
+      <img src="https://m.media-amazon.com/images/I/71V-WZVUIL._AC_SL1500_.jpg"> 
+      <div class="name">LED Selfie Light</div> 
+      <div class="price" data-price="19.99">$19.99</div> 
+    </div> 
+ 
+  </div> 
+ 
+  <div class="summary"> 
+    <div class="total">Total: $<span id="total">0.00</span></div> 
+    <button onclick="addAll()">Add selected to Cart</button> 
+  </div> 
+</div> 
+ 
+<script> 
+function updateTotal() { 
+  let total = 0; 
+  const products = document.querySelectorAll('.product'); 
+ 
+  products.forEach(p => { 
+    const checkbox = p.querySelector('input'); 
+    const price = parseFloat(p.querySelector('.price').dataset.price); 
+ 
+    if (checkbox.checked) {       total += price; 
+    } 
+  }); 
+ 
+  document.getElementById('total').innerText = total.toFixed(2); 
+} 
+ 
+function addAll() { 
+  alert("Selected items added to cart!"); 
+} 
+ 
+updateTotal(); 
+</script> 
+ 
+</body> 
+</html> 
+ 
+ 
+ 

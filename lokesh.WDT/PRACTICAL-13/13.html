@@ -1,0 +1,140 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Student Registration</title> 
+ 
+<link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+ 
+<style> body { 
+  background: linear-gradient(to right, #e3f2fd, #ffffff); 
+} 
+ 
+.form-container {   max-width: 600px;   margin: auto;   margin-top: 50px;   background: white;   padding: 25px;   border-radius: 10px; 
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+} 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<div class="form-container"> 
+  <h3 class="text-center mb-4">Student Registration</h3> 
+ 
+  <form onsubmit="return validateForm()"> 
+ 
+    <!-- Enrollment --> 
+    <input type="text" id="enroll" class="form-control mb-2" 
+placeholder="Enrollment Number"> 
+ 
+    <!-- Name --> 
+    <input type="text" id="name" class="form-control mb-2" placeholder="Full 
+Name"> 
+ 
+    <!-- Email --> 
+    <input type="email" id="email" class="form-control mb-2" placeholder="Email"> 
+ 
+    <!-- Password --> 
+    <input type="password" id="password" class="form-control mb-2" placeholder="Password"> 
+ 
+    <!-- Confirm Password --> 
+    <input type="password" id="confirmPassword" class="form-control mb-2" placeholder="Confirm Password"> 
+ 
+    <!-- Phone --> 
+    <input type="text" id="phone" class="form-control mb-2" placeholder="Phone 
+Number"> 
+ 
+    <!-- Address --> 
+    <textarea id="address" class="form-control mb-2" 
+placeholder="Address"></textarea> 
+ 
+    <!-- Gender --> 
+    <div class="mb-2"> 
+      <label class="form-label">Gender:</label><br> 
+      <input type="radio" name="gender" value="Male"> Male 
+      <input type="radio" name="gender" value="Female"> Female 
+    </div> 
+ 
+    <!-- Branch --> 
+    <select id="branch" class="form-control mb-3"> 
+      <option value="">Select Branch</option> 
+      <option>CSE</option> 
+      <option>IT</option> 
+      <option>Mechanical</option> 
+      <option>Civil</option> 
+    </select> 
+ 
+    <button class="btn btn-primary w-100">Register</button> 
+ 
+  </form> 
+</div> 
+ 
+<script> 
+function validateForm() { 
+ 
+  let enroll = document.getElementById("enroll").value.trim();   let name = document.getElementById("name").value.trim();   let email = document.getElementById("email").value.trim();   let password = document.getElementById("password").value;   let confirmPassword = document.getElementById("confirmPassword").value;   let phone = document.getElementById("phone").value.trim();   let address = document.getElementById("address").value.trim();   let branch = document.getElementById("branch").value; 
+  let gender = document.querySelector('input[name="gender"]:checked'); 
+ 
+  // Enrollment 
+  if (enroll === "") { 
+    alert("Enrollment number required"); 
+    return false; 
+  } 
+ 
+  // Name 
+    if (name.length < 3) { 
+    alert("Name must be at least 3 characters");
+        return false; 
+     } 
+ 
+  // Email 
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/; 
+      if (!email.match(emailPattern)) {  
+           alert("Invalid email"); 
+    return false; 
+  } 
+ 
+  // Password   if (password.length < 6) { 
+    alert("Password must be at least 6 characters"); 
+    return false; 
+  } 
+ 
+  // Confirm Password  
+   if (password !== confirmPassword) {     
+    alert("Passwords do not match"); 
+    return false; 
+  } 
+ 
+  // Phone 
+  let phonePattern = /^[0-9]{10}$/;   
+  if (!phone.match(phonePattern)) {   
+      alert("Enter valid 10-digit phone number"); 
+    return false; 
+  } 
+ 
+  // Address   if (address === "") 
+  {  
+      alert("Address required"); 
+    return false; 
+  } 
+ 
+  // Gender 
+  if (!gender) {  
+      alert("Select gender"); 
+    return false; 
+  } 
+   // Branch   if (branch === "")
+    {  
+      alert("Select branch"); 
+    return false; 
+  } 
+ 
+  alert("Registration Successful!"); 
+    return true; 
+
+
+</script> 
+ </body> 
+</html> 
