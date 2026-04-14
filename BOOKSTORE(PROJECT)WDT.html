@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Folio & Co. — Rare Books & Literary Treasures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────── */
+    :root {
+      --ink:       #1a1208;
+      --parchment: #f5efe3;
+      --cream:     #fdf8f0;
+      --gold:      #c8922a;
+      --gold-lt:   #e8b84b;
+      --rust:      #8b3a2a;
+      --sage:      #4a5e4a;
+      --muted:     #7a6e5f;
+      --border:    rgba(26,18,8,0.12);
+      --shadow:    0 8px 40px rgba(26,18,8,0.15);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Grain Overlay ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ─── Announcement Bar ──────────────────────────────── */
+    .announce {
+      background: var(--ink);
+      color: var(--gold-lt);
+      text-align: center;
+      padding: 10px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      animation: slideDown 0.6s ease both;
+    }
+
+    /* ─── Navigation ────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253,248,240,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      animation: slideDown 0.7s ease both;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .nav-icon {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .nav-icon:hover { border-color: var(--gold); background: var(--gold); color: #fff; }
+    .cart-count {
+      background: var(--rust);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: absolute;
+      top: -4px; right: -4px;
+    }
+    .cart-wrap { position: relative; }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8vw 6vw 8vw 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,146,42,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--parchment);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: 1.25rem;
+      color: rgba(245,239,227,0.6);
+      line-height: 1.7;
+      max-width: 38ch;
+      margin-bottom: 3rem;
+      font-style: italic;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.75s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 14px 32px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-weight: 400;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--parchment);
+      padding: 13px 30px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,239,227,0.3);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(245,239,227,0.1);
+      animation: fadeUp 0.8s 0.9s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(245,239,227,0.4);
+      letter-spacing: 0.06em;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    .hero-right {
+      background: var(--parchment);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6vw;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '"';
+      position: absolute;
+      top: -60px; right: 40px;
+      font-family: 'Playfair Display', serif;
+      font-size: 28rem;
+      color: rgba(200,146,42,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .book-stack {
+      position: relative;
+      width: 280px;
+      height: 380px;
+      animation: floatBook 4s ease-in-out infinite;
+    }
+    .book-card {
+      position: absolute;
+      width: 200px;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .book-card:nth-child(1) { bottom: 0; left: 40px; transform: rotate(-6deg); z-index: 1; }
+    .book-card:nth-child(2) { bottom: 30px; left: 60px; transform: rotate(2deg); z-index: 2; }
+    .book-card:nth-child(3) { bottom: 60px; left: 50px; transform: rotate(-2deg); z-index: 3; }
+
+    .book-cover {
+      width: 200px; height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .book-cover img.hero-book-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,8,0,0.82) 0%, rgba(15,8,0,0.1) 60%, transparent 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .book-cover-deco,
+    .book-cover-title,
+    .book-cover-author { position: relative; z-index: 2; }
+    .bc1 { background: linear-gradient(135deg, #2d1b0e 0%, #5c3317 50%, #8b4c1e 100%); }
+    .bc2 { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+    .bc3 { background: linear-gradient(135deg, #1a0a2e 0%, #4a1942 50%, #8b2252 100%); }
+
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+    }
+    .book-cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(245,239,227,0.9);
+      font-style: italic;
+      line-height: 1.2;
+      position: relative;
+    }
+    .book-cover-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(245,239,227,0.4);
+      letter-spacing: 0.15em;
+      margin-top: 8px;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .book-cover-deco {
+      width: 30px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    /* ─── Section Styles ────────────────────────────────── */
+    .section { padding: 100px 5vw; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+    }
+    .section-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .view-all {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .view-all:hover { color: var(--gold); }
+    .view-all::after { content: '→'; font-size: 1rem; }
+
+    /* ─── Genre Filters ─────────────────────────────────── */
+    .genre-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .genre-chip {
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--muted);
+    }
+    .genre-chip:hover, .genre-chip.active {
+      background: var(--ink);
+      color: var(--gold-lt);
+      border-color: var(--ink);
+    }
+
+    /* ─── Book Grid ─────────────────────────────────────── */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .book-item {
+      cursor: pointer;
+      animation: fadeUp 0.6s ease both;
+    }
+    .book-item:nth-child(1) { animation-delay: 0.05s; }
+    .book-item:nth-child(2) { animation-delay: 0.1s; }
+    .book-item:nth-child(3) { animation-delay: 0.15s; }
+    .book-item:nth-child(4) { animation-delay: 0.2s; }
+    .book-item:nth-child(5) { animation-delay: 0.25s; }
+    .book-item:nth-child(6) { animation-delay: 0.3s; }
+    .book-item:nth-child(7) { animation-delay: 0.35s; }
+    .book-item:nth-child(8) { animation-delay: 0.4s; }
+
+    .book-thumb {
+      width: 100%;
+      aspect-ratio: 2/3;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 20px rgba(26,18,8,0.12);
+      transition: box-shadow 0.3s;
+    }
+    .book-item:hover .book-thumb { box-shadow: 0 12px 40px rgba(26,18,8,0.22); }
+
+    .thumb-img {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+    .book-item:hover .thumb-img { transform: scale(1.03); }
+
+    .thumb-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      background: rgba(0,0,0,0.4);
+      padding: 4px 8px;
+      align-self: flex-start;
+    }
+    .thumb-info { }
+    .thumb-deco { width: 24px; height: 1.5px; background: var(--gold); margin-bottom: 10px; }
+    .thumb-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(245,239,227,0.95);
+      line-height: 1.3;
+    }
+    .thumb-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,239,227,0.4);
+      margin-top: 6px;
+    }
+
+    .overlay-add {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,18,8,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .book-item:hover .overlay-add { opacity: 1; }
+    .overlay-btn {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .overlay-btn:hover { background: var(--gold-lt); }
+
+    .book-meta { }
+    .book-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+    .book-item-author {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      font-style: italic;
+    }
+    .book-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .book-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .book-price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .book-rating {
+      display: flex;
+      gap: 2px;
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    /* ─── Real Book Cover Photo Styles ─────────────── */
+    .book-cover-photo-wrap {
+      width: 100%; height: 100%;
+      position: relative;
+    }
+    .book-cover-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .book-item:hover .book-cover-photo { transform: scale(1.04); }
+    .photo-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      background: rgba(26,18,8,0.72);
+      padding: 4px 8px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Hero book stack real covers */
+    .hero-book-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Featured real cover */
+    .featured-cover-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Cart thumbnail photo */
+    .cart-item-photo {
+      width: 60px; height: 80px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(26,18,8,0.2);
+    }
+
+    /* Book Cover Colors */
+    .cv1 { background: linear-gradient(160deg,#2d1b0e,#7a3b1e); }
+    .cv2 { background: linear-gradient(160deg,#0f2027,#2c5364); }
+    .cv3 { background: linear-gradient(160deg,#1a0a2e,#6b2d6b); }
+    .cv4 { background: linear-gradient(160deg,#0d2b0d,#2e6b2e); }
+    .cv5 { background: linear-gradient(160deg,#2b0d0d,#7a2020); }
+    .cv6 { background: linear-gradient(160deg,#1a1a2e,#4a3f7a); }
+    .cv7 { background: linear-gradient(160deg,#2b2b0d,#6b6b20); }
+    .cv8 { background: linear-gradient(160deg,#0d1a2b,#1e4a7a); }
+
+    /* ─── Featured / Wide Banner ────────────────────────── */
+    .featured-banner {
+      margin: 0 5vw;
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      overflow: hidden;
+      min-height: 420px;
+      border-left: 6px solid var(--gold);
+    }
+
+    .featured-left {
+      padding: 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-style: italic;
+      color: var(--parchment);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .featured-author {
+      font-size: 1rem;
+      color: rgba(245,239,227,0.5);
+      margin-bottom: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+    .featured-desc {
+      font-size: 1.05rem;
+      color: rgba(245,239,227,0.65);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 40ch;
+      font-style: italic;
+    }
+    .featured-price-block { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+    .featured-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .featured-was {
+      font-size: 0.85rem;
+      color: rgba(245,239,227,0.3);
+      text-decoration: line-through;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .featured-right {
+      background: linear-gradient(120deg, #2d1b0e, #4a2810, #7a3b1e);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .featured-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(200,146,42,0.03) 30px,
+        rgba(200,146,42,0.03) 31px
+      );
+    }
+    .featured-book-3d {
+      width: 180px;
+      height: 260px;
+      position: relative;
+      transform: perspective(600px) rotateY(-20deg) rotateX(5deg);
+      box-shadow: 20px 20px 60px rgba(0,0,0,0.6);
+      animation: floatBook 3s ease-in-out infinite;
+    }
+    .fb-front {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg,#3d2010,#7a3b1e);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      border-left: 4px solid rgba(200,146,42,0.3);
+    }
+    .fb-front::before {
+      content: '★ EDITOR\'S PICK';
+      position: absolute;
+      top: 20px; left: 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      background: rgba(0,0,0,0.4);
+      padding: 4px 8px;
+    }
+    .fb-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(245,239,227,0.9);
+      line-height: 1.2;
+    }
+    .fb-deco { width: 30px; height: 2px; background: var(--gold); margin-bottom: 12px; }
+    .fb-author { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em; color: rgba(245,239,227,0.4); margin-top: 8px; text-transform: uppercase; }
+
+    /* ─── Categories Section ────────────────────────────── */
+    .categories { background: var(--parchment); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+    }
+    .cat-card {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+    }
+    .cat-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .cat-card:hover .cat-bg { transform: scale(1.08); }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.85) 0%, rgba(26,18,8,0.2) 60%, transparent 100%);
+    }
+    .cat-content {
+      position: relative;
+      padding: 16px 14px;
+      width: 100%;
+    }
+    .cat-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--parchment);
+      line-height: 1.2;
+    }
+    .cat-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .c-classic { background: linear-gradient(135deg,#2d1b0e,#5c3317); }
+    .c-fiction  { background: linear-gradient(135deg,#0f2027,#2c5364); }
+    .c-mystery  { background: linear-gradient(135deg,#1a0a2e,#4a1942); }
+    .c-sci-fi   { background: linear-gradient(135deg,#0d2b0d,#1e5c1e); }
+    .c-history  { background: linear-gradient(135deg,#2b0d0d,#5c2020); }
+    .c-poetry   { background: linear-gradient(135deg,#2b1a3d,#5c3d7a); }
+
+    /* ─── Testimonial Strip ─────────────────────────────── */
+    .review-strip {
+      background: var(--ink);
+      padding: 70px 5vw;
+      overflow: hidden;
+    }
+    .review-strip-inner {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    .review-strip-inner:hover { animation-play-state: paused; }
+    .review-item {
+      display: inline-flex;
+      flex-direction: column;
+      min-width: 340px;
+      white-space: normal;
+    }
+    .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .review-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(245,239,227,0.8);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .review-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .review-sep {
+      color: rgba(200,146,42,0.3);
+      font-size: 2rem;
+      align-self: center;
+      margin: 0 1.5rem;
+    }
+
+    /* ─── Newsletter ────────────────────────────────────── */
+    .newsletter {
+      background: var(--parchment);
+      padding: 100px 5vw;
+      display: flex;
+      align-items: center;
+      gap: 8vw;
+    }
+    .nl-left { flex: 1; }
+    .nl-right { flex: 1; max-width: 480px; }
+    .nl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .nl-title em { font-style: italic; color: var(--gold); }
+    .nl-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-style: italic;
+    }
+    .nl-deco { width: 60px; height: 3px; background: var(--gold); margin: 1.5rem 0; }
+
+    .nl-form { display: flex; flex-direction: column; gap: 1rem; }
+    .nl-input {
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .nl-input:focus { border-color: var(--gold); }
+    .nl-input::placeholder { color: var(--muted); font-style: italic; }
+    .nl-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,239,227,0.6);
+      padding: 80px 5vw 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand .nav-logo { margin-bottom: 1rem; }
+    .footer-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,239,227,0.45);
+      font-style: italic;
+      max-width: 28ch;
+    }
+    .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(245,239,227,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links li a {
+      font-size: 0.9rem;
+      color: rgba(245,239,227,0.4);
+      transition: color 0.2s;
+      font-style: italic;
+    }
+    .footer-links li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(245,239,227,0.08);
+      padding-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,239,227,0.25);
+      text-transform: uppercase;
+    }
+    .footer-payments { display: flex; gap: 0.5rem; }
+    .pay-badge {
+      background: rgba(245,239,227,0.05);
+      border: 1px solid rgba(245,239,227,0.1);
+      padding: 4px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,239,227,0.3);
+    }
+
+    /* ─── Cart Sidebar ──────────────────────────────────── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26,18,8,0.5);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed;
+      top: 0; right: 0;
+      width: 420px;
+      max-width: 100vw;
+      height: 100%;
+      background: var(--cream);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-overlay.open .cart-sidebar { transform: none; }
+
+    .cart-head {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-head-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .cart-close {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+    .cart-close:hover { background: var(--ink); color: var(--parchment); }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+    .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-thumb {
+      width: 60px; height: 80px;
+      flex-shrink: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 6px;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .cart-item-author { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-bottom: 0.5rem; }
+    .cart-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .cart-item-remove {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 1rem; padding: 4px;
+      transition: color 0.2s;
+    }
+    .cart-item-remove:hover { color: var(--rust); }
+
+    .cart-foot {
+      padding: 20px 28px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .cart-total-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .cart-total-amount { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+
+    /* ─── Toast ─────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--gold-lt);
+      padding: 14px 28px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ─── Animations ────────────────────────────────────── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatBook {
+      0%, 100% { transform: perspective(600px) rotateY(-20deg) rotateX(5deg) translateY(0); }
+      50%       { transform: perspective(600px) rotateY(-20deg) rotateX(5deg) translateY(-16px); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── Responsive ────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .featured-banner { grid-template-columns: 1fr; }
+      .featured-right { min-height: 300px; }
+      .newsletter { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .books-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-title { font-size: 2.6rem; }
+      .cart-sidebar { width: 100vw; }
+      .footer-bottom { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announce">✦ Free shipping on orders above ₹999 &nbsp;·&nbsp; Use code FOLIO15 for 15% off your first order ✦</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Folio <span>&</span> Co.</div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-icon" title="Search" onclick="toggleSearch()">🔍</div>
+    <div class="nav-icon" title="Wishlist">♡</div>
+    <div class="cart-wrap">
+      <div class="nav-icon" title="Cart" onclick="openCart()">🛍</div>
+      <div class="cart-count" id="cartCount">0</div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-label">✦ Est. 2024 · Literary Treasures</div>
+    <h1 class="hero-title">Every Story<br>Deserves a<br><em>Home.</em></h1>
+    <p class="hero-sub">Curated rare editions, first printings, and beloved classics — for readers who believe in the magic of ink and paper.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="scrollToShop()">Browse Collection</button>
+      <button class="btn-outline">Our Story</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Titles</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">80K+</div>
+        <div class="stat-label">Readers</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="book-stack">
+      <div class="book-card">
+        <div class="book-cover bc1">
+          <img class="hero-book-img" src="https://covers.openlibrary.org/b/id/8739161-L.jpg" alt="Pride & Prejudice" onerror="this.style.display='none'">
+          <div class="book-cover-deco" style="position:absolute;bottom:20px;left:20px;"></div>
+          <div class="book-cover-title" style="position:absolute;bottom:38px;left:20px;right:20px;">Pride & Prejudice</div>
+          <div class="book-cover-author" style="position:absolute;bottom:22px;left:20px;">Jane Austen</div>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover bc2">
+          <img class="hero-book-img" src="https://covers.openlibrary.org/b/id/8432209-L.jpg" alt="The Great Gatsby" onerror="this.style.display='none'">
+          <div class="book-cover-deco" style="position:absolute;bottom:20px;left:20px;"></div>
+          <div class="book-cover-title" style="position:absolute;bottom:38px;left:20px;right:20px;">The Great Gatsby</div>
+          <div class="book-cover-author" style="position:absolute;bottom:22px;left:20px;">F. Scott Fitzgerald</div>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover bc3">
+          <img class="hero-book-img" src="https://covers.openlibrary.org/b/id/9255566-L.jpg" alt="Dune" onerror="this.style.display='none'">
+          <div class="book-cover-deco" style="position:absolute;bottom:20px;left:20px;"></div>
+          <div class="book-cover-title" style="position:absolute;bottom:38px;left:20px;right:20px;">Dune</div>
+          <div class="book-cover-author" style="position:absolute;bottom:22px;left:20px;">Frank Herbert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shop Section -->
+<section class="section" id="shop">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">✦ Curated Selection</div>
+      <h2 class="section-title">New <em>Arrivals</em></h2>
+    </div>
+    <span class="view-all">View All</span>
+  </div>
+
+  <div class="genre-bar">
+    <button class="genre-chip active" onclick="filterGenre(this,'all')">All</button>
+    <button class="genre-chip" onclick="filterGenre(this,'fiction')">Fiction</button>
+    <button class="genre-chip" onclick="filterGenre(this,'classics')">Classics</button>
+    <button class="genre-chip" onclick="filterGenre(this,'mystery')">Mystery</button>
+    <button class="genre-chip" onclick="filterGenre(this,'sci-fi')">Sci-Fi</button>
+    <button class="genre-chip" onclick="filterGenre(this,'history')">History</button>
+  </div>
+
+  <div class="books-grid" id="booksGrid">
+    <!-- Books rendered by JS -->
+  </div>
+</section>
+
+<!-- Featured Banner -->
+<section id="featured">
+  <div class="featured-banner">
+    <div class="featured-left">
+      <div class="featured-eyebrow">✦ Editor's Pick of the Month</div>
+      <div class="featured-title">To Kill a Mockingbird</div>
+      <div class="featured-author">— Harper Lee</div>
+      <p class="featured-desc">A timeless tale of racial injustice and moral growth in the American South. One of the most beloved novels of the twentieth century.</p>
+      <div class="featured-price-block">
+        <div class="featured-price">₹549</div>
+        <div class="featured-was">₹799</div>
+      </div>
+      <button class="btn-primary" onclick="addToCartByName('To Kill a Mockingbird','Harper Lee','549')">Add to Cart</button>
+    </div>
+    <div class="featured-right">
+      <div class="featured-book-3d">
+        <div class="fb-front" style="padding:0;overflow:hidden;position:relative;">
+          <img src="https://covers.openlibrary.org/b/id/8232009-L.jpg" alt="To Kill a Mockingbird" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div style="display:none;flex-direction:column;justify-content:flex-end;padding:20px;height:100%;background:linear-gradient(145deg,#3d2010,#7a3b1e);">
+            <div class="fb-deco"></div>
+            <div class="fb-title">To Kill a Mockingbird</div>
+            <div class="fb-author">Harper Lee</div>
+          </div>
+          <div style="position:absolute;top:12px;left:12px;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;color:var(--gold);background:rgba(0,0,0,0.55);padding:4px 8px;z-index:2;">★ EDITOR'S PICK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section categories" id="categories">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">✦ Browse by Genre</div>
+      <h2 class="section-title">Explore <em>Categories</em></h2>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-bg c-classic"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">📖</div>
+        <div class="cat-name">Classics</div>
+        <div class="cat-count">284 titles</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c-fiction"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">✍️</div>
+        <div class="cat-name">Literary Fiction</div>
+        <div class="cat-count">520 titles</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c-mystery"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">🔍</div>
+        <div class="cat-name">Mystery & Noir</div>
+        <div class="cat-count">318 titles</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c-sci-fi"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">🚀</div>
+        <div class="cat-name">Science Fiction</div>
+        <div class="cat-count">412 titles</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c-history"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">🏛️</div>
+        <div class="cat-name">History</div>
+        <div class="cat-count">196 titles</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c-poetry"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <div class="cat-icon">🌸</div>
+        <div class="cat-name">Poetry</div>
+        <div class="cat-count">143 titles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Review Strip -->
+<div class="review-strip">
+  <div class="review-strip-inner" id="reviewStrip">
+    <!-- Reviews duplicated for infinite scroll -->
+  </div>
+</div>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="nl-left">
+    <div class="section-eyebrow">✦ Join Our Circle</div>
+    <h2 class="nl-title">The Weekly<br><em>Reading List</em></h2>
+    <div class="nl-deco"></div>
+    <p class="nl-sub">Handpicked recommendations, author interviews,<br>early access to rare arrivals — every Thursday.</p>
+  </div>
+  <div class="nl-right">
+    <div class="nl-form">
+      <input type="text" class="nl-input" placeholder="Your name...">
+      <input type="email" class="nl-input" placeholder="Your email address...">
+      <button class="btn-primary" style="width:100%; padding:16px;" onclick="subscribeNewsletter()">Subscribe to the List</button>
+      <div class="nl-note">✦ No spam. Unsubscribe anytime. For lovers of good books only.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Folio <span style="color:var(--gold)">&</span> Co.</div>
+      <p class="footer-desc">A haven for readers. Curating the world's finest books since 2024.</p>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">📷</div>
+        <div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul class="footer-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Bestsellers</a></li>
+        <li><a href="#">First Editions</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Signed Copies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Gift Wrapping</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Curators</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Folio & Co. · All rights reserved · Made with ♥ for readers</div>
+    <div class="footer-payments">
+      <div class="pay-badge">VISA</div>
+      <div class="pay-badge">MASTERCARD</div>
+      <div class="pay-badge">UPI</div>
+      <div class="pay-badge">COD</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleOverlayClick(event)">
+  <div class="cart-sidebar">
+    <div class="cart-head">
+      <div class="cart-head-title">Your Cart</div>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">📚</div>
+        Your shelf is empty.<br>Start adding some treasures.
+      </div>
+    </div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total-row">
+        <div class="cart-total-label">Total</div>
+        <div class="cart-total-amount" id="cartTotal">₹0</div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:16px;font-size:0.82rem;">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ── Book Data ──────────────────────────────────── */
+  // Using Open Library cover IDs (stable, no ISBN mismatch)
+  const OL = id => `https://covers.openlibrary.org/b/id/${id}-L.jpg`;
+  const BOOKS = [
+    { id:1, title:'Pride & Prejudice',       author:'Jane Austen',          genre:'classics', price:449, old:699, rating:5, cv:'cv1', badge:'Bestseller',  img: OL(8739161)  },
+    { id:2, title:'The Great Gatsby',         author:'F. Scott Fitzgerald',  genre:'classics', price:399, old:599, rating:5, cv:'cv2', badge:'Classic',      img: OL(8432209)  },
+    { id:3, title:'Dune',                     author:'Frank Herbert',         genre:'sci-fi',   price:599, old:849, rating:5, cv:'cv3', badge:'Epic',         img: OL(9255566)  },
+    { id:4, title:'The Alchemist',            author:'Paulo Coelho',          genre:'fiction',  price:349, old:499, rating:4, cv:'cv4', badge:'Loved',        img: OL(8370862)  },
+    { id:5, title:'Gone Girl',                author:'Gillian Flynn',         genre:'mystery',  price:429, old:649, rating:4, cv:'cv5', badge:'Thriller',     img: OL(7892958)  },
+    { id:6, title:'Sapiens',                  author:'Yuval Noah Harari',     genre:'history',  price:549, old:799, rating:5, cv:'cv6', badge:'Non-Fiction',  img: OL(9252896)  },
+    { id:7, title:'1984',                     author:'George Orwell',         genre:'sci-fi',   price:379, old:549, rating:5, cv:'cv7', badge:'Dystopian',    img: OL(7222246)  },
+    { id:8, title:'The Name of the Rose',     author:'Umberto Eco',           genre:'mystery',  price:479, old:699, rating:4, cv:'cv8', badge:'Mystery',      img: OL(8232498)  },
+  ];
+
+  const REVIEWS = [
+    { text:'Absolutely magical. Every package feels like a love letter to books.',  author:'Priya S., Mumbai', stars:5 },
+    { text:'The curation is impeccable. Found a first edition I\'d been hunting for years.', author:'Rohan M., Bangalore', stars:5 },
+    { text:'Fast delivery, beautiful wrapping, and the books are exactly as described.',      author:'Aditi K., Delhi', stars:5 },
+    { text:'Folio & Co. has ruined all other bookshops for me. I\'m completely spoiled.',     author:'Vikram P., Chennai', stars:5 },
+    { text:'The newsletter alone is worth subscribing for. Then you see the shop...',         author:'Meera T., Pune', stars:5 },
+  ];
+
+  /* ── State ──────────────────────────────────────── */
+  let cart = [];
+  let activeGenre = 'all';
+
+  /* ── Render Books ───────────────────────────────── */
+  function renderBooks() {
+    const grid = document.getElementById('booksGrid');
+    const filtered = activeGenre === 'all' ? BOOKS : BOOKS.filter(b => b.genre === activeGenre);
+    const stars = n => '★'.repeat(n) + '☆'.repeat(5-n);
+    grid.innerHTML = filtered.map(b => `
+      <div class="book-item">
+        <div class="book-thumb">
+          <div class="book-cover-photo-wrap">
+            <img class="book-cover-photo" src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="thumb-img ${b.cv}" style="display:none;"><span class="thumb-badge">${b.badge}</span><div class="thumb-info"><div class="thumb-deco"></div><div class="thumb-title">${b.title}</div><div class="thumb-author">${b.author}</div></div></div>
+            <span class="photo-badge">${b.badge}</span>
+          </div>
+          <div class="overlay-add">
+            <button class="overlay-btn" onclick="addToCart(${b.id})">Add to Cart</button>
+          </div>
+        </div>
+        <div class="book-meta">
+          <div class="book-item-title">${b.title}</div>
+          <div class="book-item-author">${b.author}</div>
+          <div class="book-item-footer">
+            <div>
+              <span class="book-price">₹${b.price}</span>
+              <span class="book-price-old">₹${b.old}</span>
+            </div>
+            <div class="book-rating">${stars(b.rating)}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterGenre(el, genre) {
+    document.querySelectorAll('.genre-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    activeGenre = genre;
+    renderBooks();
+  }
+
+  /* ── Cart Logic ─────────────────────────────────── */
+  function addToCart(id) {
+    const book = BOOKS.find(b => b.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + 1;
+    } else {
+      cart.push({ ...book, qty: 1 });
+    }
+    updateCartUI();
+    showToast(`"${book.title}" added to cart`);
+  }
+
+  function addToCartByName(title, author, price) {
+    const existing = cart.find(i => i.title === title);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + 1;
+    } else {
+      cart.push({ id: 'feat', title, author, price: parseInt(price), qty: 1 });
+    }
+    updateCartUI();
+    showToast(`"${title}" added to cart`);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const count = cart.reduce((s, i) => s + (i.qty||1), 0);
+    document.getElementById('cartCount').textContent = count;
+    const itemsEl = document.getElementById('cartItems');
+    const footEl  = document.getElementById('cartFoot');
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">📚</div>Your shelf is empty.<br>Start adding some treasures.</div>';
+      footEl.style.display = 'none';
+    } else {
+      itemsEl.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <img class="cart-item-photo" src="${i.img || ''}" alt="${i.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="cart-item-thumb ${i.cv||'cv1'}" style="display:none;border-radius:2px;flex-direction:column;justify-content:flex-end;padding:6px;">
+            <div style="font-size:0.55rem;color:rgba(245,239,227,0.5);font-family:'DM Mono',monospace;">${i.title.slice(0,10)}…</div>
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-title">${i.title}</div>
+            <div class="cart-item-author">${i.author}</div>
+            <div class="cart-item-price">₹${i.price} × ${i.qty||1}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart('${i.id}')">✕</button>
+        </div>
+      `).join('');
+      const total = cart.reduce((s,i) => s + i.price*(i.qty||1), 0);
+      document.getElementById('cartTotal').textContent = '₹' + total;
+      footEl.style.display = 'block';
+    }
+  }
+
+  function openCart()  { document.getElementById('cartOverlay').classList.add('open'); }
+  function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+  function handleOverlayClick(e) { if (e.target === document.getElementById('cartOverlay')) closeCart(); }
+
+  /* ── Toast ──────────────────────────────────────── */
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✦ ' + msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── Reviews ────────────────────────────────────── */
+  function renderReviews() {
+    const strip = document.getElementById('reviewStrip');
+    const doubled = [...REVIEWS, ...REVIEWS];
+    strip.innerHTML = doubled.map((r,i) => `
+      <div class="review-item">
+        <div class="review-stars">${'★'.repeat(r.stars)}</div>
+        <div class="review-text">"${r.text}"</div>
+        <div class="review-author">— ${r.author}</div>
+      </div>
+      ${i < doubled.length-1 ? '<div class="review-sep">✦</div>' : ''}
+    `).join('');
+  }
+
+  /* ── Misc ───────────────────────────────────────── */
+  function scrollToShop() { document.getElementById('shop').scrollIntoView({ behavior:'smooth' }); }
+  function toggleSearch() { showToast('Search feature coming soon...'); }
+
+  function subscribeNewsletter() {
+    const email = document.querySelector('.nl-input[type=email]').value;
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+    showToast('Welcome to the reading circle! ✦');
+    document.querySelectorAll('.nl-input').forEach(i => i.value = '');
+  }
+
+  /* ── Init ───────────────────────────────────────── */
+  renderBooks();
+  renderReviews();
+  updateCartUI();
+
+  /* ── Scroll Reveal ──────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.cat-card, .featured-banner, .nl-left, .nl-right').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
